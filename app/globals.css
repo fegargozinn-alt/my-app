@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "SigilosConhecimento";
+  src: url("/fonts/SigilosDeConhecimento.woff") format("woff"),
+      url("/fonts/SigilosDeConhecimento.ttf") format("truetype");
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --sigilo-color: #ffd700;
 }
 
 @theme inline {
@@ -12,15 +19,85 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+
+
+/* Brilho amarelo suave e estavel */
+.sigilo-line {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.sigilo-line-inner {
+  display: inline-block;
+  font-size: 2.6rem;
+  font-family: "SigilosConhecimento", "Segoe UI Symbol", sans-serif !important;
+  color: var(--sigilo-color);
+  letter-spacing: 20px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  line-height: 1;
+  text-shadow:
+    0 0 20px rgba(255, 215, 0, 0.8),
+    0 0 40px rgba(255, 215, 0, 0.4);
+  animation: sigiloLineUp 45s linear infinite;
+  will-change: transform;
+}
+
+.sigilo-line-inner:last-child {
+  animation-delay: -14s;
+}
+
+@keyframes sigiloLineUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+.sigilos-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sigilos-left, .sigilos-right {
+  position: absolute;
+  width: 110px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  overflow: hidden;
+}
+
+.sigilos-left {
+  left: 20px;
+}
+
+.sigilos-right {
+  right: 20px;
 }
